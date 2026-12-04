@@ -1,4 +1,4 @@
-import React from 'react'
+import Home from "../../../pages/auth/Home"
 
 export default function Home() {
   return (

@@ -1,6 +1,7 @@
 import {BrowserRouter, Route, Routes, Navigate} from "react-router-dom";
 import AuthLayout from "../Layouts/AuthLayout";
 import Login from "../pages/auth/Login";
+import Home from "../pages/auth/Home"
 import Register from "../pages/auth/Register";
 import ForgetPassword from "../pages/auth/ForgetPassword";
 import ResetPassword from "../pages/auth/ResetPassword";
