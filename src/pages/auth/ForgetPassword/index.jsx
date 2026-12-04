@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 
 
 export default function ForgetPassword() {
-  const navigate =useNavigate
+  const navigate =useNavigate()
   return (
     <AuthCard
       badgeIcon={KeyRound}
