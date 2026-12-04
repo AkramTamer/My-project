@@ -17,6 +17,7 @@ export default function Router() {
       <Route path="/Register"  element={<Register/>}/>
       <Route path="/Forget-password"  element={<ForgetPassword/>}/>
       <Route path="/ResetPassword"  element={<ResetPassword/>}/>
+      <Route path="/Home" element={<Home/>}/>
       <Route path="/OTP"  element={<OTP/>}/>
       </Route>
      </Routes>

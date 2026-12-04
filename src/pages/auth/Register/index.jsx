@@ -18,7 +18,7 @@ export default function Register() {
   }
     const onSubmit=(values)=>{
       console.log(values)
-      navigate("/Login")
+      navigate("/Home")
         
           };
   return (
