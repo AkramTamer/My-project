@@ -1,13 +1,13 @@
 import { Field, Form, Formik } from "formik";
 import { Lock,Eye, EyeOff, LogInIcon , Mail, ShieldCheck} from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import AuthCard from "../../../components/AuthCard";
 
 
 export default function Login() {
   const[showPassword,setShowPassword] = useState(false)
- 
+    const navigate = useNavigate()
 
   return (
    
@@ -29,6 +29,7 @@ export default function Login() {
         }}
           onSubmit={(values)=>{
             console.log(values)
+            navigate("/Register")
           }}>
   
         <Form className="w-full flex flex-col gap-5">
