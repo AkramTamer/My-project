@@ -6,9 +6,20 @@
   --color-white: #FFFFFF;
   --color-slate-100: #F1F5F9;
   --color-black-navy: #020618;
+  --color-bg-input:#1A2539;
+  --color-bg-card:#0E162A;
+  --color-text-main:#F1F5F9;
+  --color-border:#435169;
+  --color-text-muted:#5B667C;
+ --color-text-card: #13192C;
+  --color-text-blue:#305C95;
   --color-slate-50: #F8FAFC;
   --color-slate-900: #0F172B;
   --color-gray: #787C87;
   --color-darkest: #030712;
   --color-muted: #828791;
+}
+
+  .container {
+    @apply mx-auto px-4;
 }

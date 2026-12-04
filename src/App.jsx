@@ -1,11 +1,13 @@
 
 import './index.css'
+import Router from "./Router"
 
 function App() {
   return (
-    <div className="bg-yellow-300 ">
-  <h1 className="text-4xl font-bold text-blue-600 text-center mt-10">Welcome</h1>
-  </div>
+    <div >
+      <Router/>
+    </div>
+  
      
   )
 }
