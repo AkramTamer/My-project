@@ -1,4 +1,4 @@
-import {BrowserRouter, Route, Routes,} from "react-router-dom";
+import {BrowserRouter, Route, Routes, Navigate} from "react-router-dom";
 import AuthLayout from "../Layouts/AuthLayout";
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
@@ -12,6 +12,7 @@ export default function Router() {
     <BrowserRouter>
      <Routes>
       <Route element={<AuthLayout/>}>
+      <Route index element={<Navigate to="/Login"replace/>}/>
       <Route path="/Login"  element={<Login/>}/>
       <Route path="/Register"  element={<Register/>}/>
       <Route path="/Forget-password"  element={<ForgetPassword/>}/>
