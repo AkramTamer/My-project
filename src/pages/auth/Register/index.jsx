@@ -4,6 +4,7 @@ import { User,Mail, Lock, UserPlus , Sparkles,EyeOff,Eye} from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
+
 export default function Register() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const[showPassword,setShowPassword] = useState(false)
