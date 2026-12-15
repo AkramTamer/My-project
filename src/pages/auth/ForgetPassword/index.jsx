@@ -3,6 +3,8 @@ import AuthCard from "../../../components/AuthCard";
 import{Formik,Form,Field} from "formik"
 import { Mail } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
+import {forgotPasswordRequest}from "../../../components/AuthService"
 
 
 export default function ForgetPassword() {
@@ -22,10 +24,19 @@ export default function ForgetPassword() {
        initialValues={{
         email:"",
         }}
-           onSubmit={(values)=>{
-            console.log(values)
-            navigate("/OTP")
-          }}>
+        onSubmit={async (values, { setSubmitting }) => {
+  try {
+    const data = await forgotPasswordRequest({ email: values.email });
+    toast.success(data.message || "Verification code sent to your email.");
+    navigate("/VerifyOtp", { state: { email: values.email } });
+  } catch (error) {
+    toast.error(error.message);
+  } finally {
+    setSubmitting(false);
+  }
+}}
+
+      >
                <Form className="w-full flex flex-col gap-5">
           <div className="flex flex-col gap-2">
           <label className="text-white">REGISTERED EMAIL</label>
@@ -33,7 +44,7 @@ export default function ForgetPassword() {
           <Mail
            size={20}
            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#6F7E95]"/>
-          <Field className="bg-[#1A2539]  h-12 py-0 pl-12 pr-12  border border-[#314158] text-[#6F7E95] w-full rounded-2xl " type="email" name="email" placeholder="you@example.com"/>
+          <Field className="bg-[#1A2539]  h-12 py-0 pl-12 pr-12  border border-[#314158] text-[#6F7E95] w-full rounded-2xl " type="email"  maxLength={35} name="email" placeholder="you@example.com"/>
           </div>
           </div>
               <button

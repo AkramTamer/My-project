@@ -5,7 +5,7 @@ import Home from "../pages/auth/Home"
 import Register from "../pages/auth/Register";
 import ForgetPassword from "../pages/auth/ForgetPassword";
 import ResetPassword from "../pages/auth/ResetPassword";
-import OTP from "../pages/auth/OTP";
+import VerifyOtp from "../pages/auth/VerifyOtp"
 
 export default function Router() {
   return (
@@ -13,13 +13,13 @@ export default function Router() {
     <BrowserRouter>
      <Routes>
       <Route element={<AuthLayout/>}>
-      <Route index element={<Navigate to="/Login"replace/>}/>
-      <Route path="/Login"  element={<Login/>}/>
+      <Route index element={<Navigate to="/Register"replace/>}/>
       <Route path="/Register"  element={<Register/>}/>
+      <Route path="/Login"  element={<Login/>}/>
       <Route path="/Forget-password"  element={<ForgetPassword/>}/>
       <Route path="/ResetPassword"  element={<ResetPassword/>}/>
       <Route path="/Home" element={<Home/>}/>
-      <Route path="/OTP"  element={<OTP/>}/>
+      <Route path="/verifyOtp"  element={<VerifyOtp/>}/>
       </Route>
      </Routes>
   
