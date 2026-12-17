@@ -33,7 +33,7 @@ export default function OTP() {
 
     try {
     setIsResending(true);
-    const res = await resendOtpCode({email}); // أو { email } حسب شكل الدالة في AuthService
+    const res = await resendOtpCode({email}); 
     toast.success(res?.message || "A new OTP code has been sent.");
     setSecondsLeft(36);
   } catch (error) {
@@ -58,7 +58,9 @@ export default function OTP() {
   }
   try{
     const data = await verifyOtpCode({ email, otp: code });
-    toast.success(data.message || "OTPverified successfully");
+    toast.success(data.message || "OTP verified successfully");
+    const type = location.state?.type;
+
     if(type=="register"){
       navigate("/Login")
     }else{
@@ -66,7 +68,7 @@ export default function OTP() {
     }
   }
   catch(error){
-    toast.error(error.message || "Invalid verificationcode");
+    toast.error( error?.response?.data?.message || error.message || "Invalid verification code");
    
   }
 } 
