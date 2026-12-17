@@ -35,8 +35,6 @@ export default function Register() {
       navigate("/VerifyOtp", { state: { email: values.email } });
     } catch (error) {
       toast.error(error.message);
-    } finally {
-      setSubmitting(false);
     }
   };     
 

@@ -21,13 +21,13 @@ export default function Login() {
     password: values.password,
    
    });
-      console.log("LOGIN DATA:", data);
-   localStorage.setItem("accessToken", data.accessToken);
+  
+   localStorage.setItem("token", data.token);
        toast.success(data.message || "Login successfully");
-    navigate("/Home");
+    navigate("/Home",{replace:true});
   } catch (error) {
     toast.error(error.message);
-       console.log("LOGIN ERROR:", error);
+    
   }
 
 

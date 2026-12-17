@@ -7,7 +7,7 @@ function App() {
   return (
     <div >
       <Router/>
-      <Toaster/>
+      <Toaster position="top-right"/>
     </div>
   
      
