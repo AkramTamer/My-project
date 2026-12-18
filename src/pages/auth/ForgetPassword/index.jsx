@@ -28,7 +28,7 @@ export default function ForgetPassword() {
   try {
     const data = await forgotPasswordRequest({ email: values.email });
     toast.success(data.message || "Verification code sent to your email.");
-    navigate("/VerifyOtp", { state: { email: values.email } });
+    navigate("/VerifyOtp", { state: { email: values.email, type:"reset"} });
   } catch (error) {
     toast.error(error.message);
   } finally {

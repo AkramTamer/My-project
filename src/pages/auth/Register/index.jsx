@@ -21,7 +21,7 @@ export default function Register() {
     agreeTerms:"",
 
   }     
-     const onSubmit = async (values, { setSubmitting }) => {
+     const onSubmit = async (values) => {
     try {
       const payload = {
         name: values.fullName,
@@ -32,7 +32,7 @@ export default function Register() {
 
       const data = await signupUser(payload);
       toast.success(data.message || "Account registered successfully.");
-      navigate("/VerifyOtp", { state: { email: values.email } });
+      navigate("/VerifyOtp", { state: { email: values.email,type:"register" } });
     } catch (error) {
       toast.error(error.message);
     }

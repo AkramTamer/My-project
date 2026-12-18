@@ -33,8 +33,8 @@ export default function OTP() {
 
     try {
     setIsResending(true);
-    const res = await resendOtpCode({email}); 
-    toast.success(res?.message || "A new OTP code has been sent.");
+    const response= await resendOtpCode({email}); 
+    toast.success(response?.message || "A new OTP code has been sent.");
     setSecondsLeft(36);
   } catch (error) {
     toast.error(
@@ -58,10 +58,9 @@ export default function OTP() {
   }
   try{
     const data = await verifyOtpCode({ email, otp: code });
-    toast.success(data.message || "OTP verified successfully");
-    const type = location.state?.type;
+    toast.success(data.message || "OTP verified successfully")
 
-    if(type=="register"){
+    if(type=="Register"){
       navigate("/Login")
     }else{
     navigate("/ResetPassword", { state: { email, otp: code } });

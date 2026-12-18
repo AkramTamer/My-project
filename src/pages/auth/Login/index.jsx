@@ -115,7 +115,7 @@ export default function Login() {
            <LogInIcon size={20}/>
             Sign In
            </button> 
-           {/* <button type="submit" className="text-green-600 font-bold">toast("Toast works")</button> */}
+           
         </Form>
       </Formik>
        </AuthCard>
